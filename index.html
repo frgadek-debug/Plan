@@ -372,7 +372,7 @@ const DS=['Nd','Pn','Wt','Śr','Cz','Pt','Sb'];
 const MG=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
 const MS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 const DEF_READY={0:'10:00',1:'18:00',2:'18:00',3:'19:30',4:'18:00',5:'18:00',6:'09:30'};
-const DEF_START='2026-11-30';
+const DEF_START='2026-12-07';
 const GROUPS=[['school','Szkoła'],['fr','Francuski'],['en','Angielski'],['py','Python'],['d3','Projektowanie 3D'],['web','Strony WWW'],['tr','Trading']];
 const AREAS={mat:['Matematyka','school'],fiz:['Fizyka','school'],bio:['Biologia','school'],exam:['Nauka na sprawdzian','school'],fr:['Francuski','fr'],en:['Angielski','en'],py:['Python','py'],d3:['Projektowanie 3D','d3'],web:['Strony WWW','web'],tr:['Trading','tr'],plan:['Domknięcie dnia','plan'],week:['Przegląd tygodnia','plan']};
 const SKILL=new Set(['py','d3','web','tr']);
@@ -536,7 +536,7 @@ function normalize(x){
   if(typeof x.updatedAt==='number')s.updatedAt=x.updatedAt;
   const st=x.settings||{};
   if(st.ready&&typeof st.ready==='object')for(const k in DEF_READY){const v=st.ready[k];if(typeof v==='string'&&RX_T.test(v))s.settings.ready[k]=v;}
-  if(typeof st.start==='string'&&RX_D.test(st.start))s.settings.start=st.start;
+  if(typeof st.start==='string'&&RX_D.test(st.start))s.settings.start=st.start==='2026-11-30'?DEF_START:st.start;
   if(st.sound===false)s.settings.sound=false;
   if(x.days&&typeof x.days==='object')for(const k in x.days){
     if(!RX_D.test(k))continue;
