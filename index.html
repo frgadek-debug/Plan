@@ -402,7 +402,7 @@ const DS=['Nd','Pn','Wt','Śr','Cz','Pt','Sb'];
 const MG=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
 const MS=['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
 const DEF_READY={0:'10:00',1:'18:00',2:'18:00',3:'19:30',4:'18:00',5:'18:00',6:'09:30'};
-const DEF_START='2026-11-30';
+const DEF_START='2026-12-08';
 const GROUPS=[['school','Szkoła'],['fr','Francuski'],['en','Angielski'],['py','Python'],['d3','Projektowanie 3D'],['web','Strony WWW'],['tr','Trading']];
 const AREAS={mat:['Matematyka','school'],fiz:['Fizyka','school'],bio:['Biologia','school'],exam:['Nauka na sprawdzian','school'],fr:['Francuski','fr'],en:['Angielski','en'],py:['Python','py'],d3:['Projektowanie 3D','d3'],web:['Strony WWW','web'],tr:['Trading','tr'],plan:['Domknięcie dnia','plan'],week:['Przegląd tygodnia','plan']};
 const SKILL=new Set(['py','d3','web','tr']);
@@ -559,7 +559,7 @@ const days=n=>n===1?'dzień':'dni';
 const lekcji=n=>n===1?'lekcja':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'lekcje':'lekcji';
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
-const blank=()=>({v:2,updatedAt:0,settings:{ready:Object.assign({},DEF_READY),start:DEF_START,sound:true},days:{},ms:{},py:{},notes:{},timer:null});
+const blank=()=>({v:3,updatedAt:0,settings:{ready:Object.assign({},DEF_READY),start:DEF_START,sound:true},days:{},ms:{},py:{},notes:{},timer:null});
 function normalize(x){
   const s=blank();
   if(!x||typeof x!=='object')return s;
@@ -567,6 +567,8 @@ function normalize(x){
   const st=x.settings||{};
   if(st.ready&&typeof st.ready==='object')for(const k in DEF_READY){const v=st.ready[k];if(typeof v==='string'&&RX_T.test(v))s.settings.ready[k]=v;}
   if(typeof st.start==='string'&&RX_D.test(st.start))s.settings.start=st.start;
+  /* v3: plan przesunięty na wtorek 8 grudnia 2026; starsze zapisy z wcześniejszym startem dostają nowy */
+  if(!(x.v>=3)&&s.settings.start<DEF_START)s.settings.start=DEF_START;
   if(st.sound===false)s.settings.sound=false;
   if(x.days&&typeof x.days==='object')for(const k in x.days){
     if(!RX_D.test(k))continue;
@@ -611,7 +613,7 @@ const blocks=k=>planFor(k).filter(b=>!b.gap);
 function dayStat(k){const dn=dayOpt(k).done||{};let t=0,d=0;blocks(k).forEach(b=>{t+=b.m;if(dn[b.id])d+=b.m;});return {t,d,r:t?d/t:0};}
 
 /* Python: kolejka lekcji */
-const pySlots=()=>{const g0=monday(S.settings.start),out=[];for(let i=0;i<182&&out.length<PYN;i++){const k=add(g0,i);if(TPL[wday(k)].some(b=>b.a==='py'))out.push(k);}return out;};
+const pySlots=()=>{const g0=monday(S.settings.start),out=[];for(let i=0;i<196&&out.length<PYN;i++){const k=add(g0,i);if(k>=S.settings.start&&TPL[wday(k)].some(b=>b.a==='py'))out.push(k);}return out;};
 const nextLesson=()=>{for(let n=1;n<=PYN;n++)if(!S.py[n])return n;return 0;};
 const lessonsOn=k=>Object.keys(S.py).filter(n=>S.py[n]===k).map(Number).sort((a,b)=>a-b);
 const hasPy=k=>blocks(k).some(b=>b.a==='py');
