@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan</title>
+<meta name="description" content="Plan – planowanie popołudni i nauki">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2f5fb3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14181f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="update-bar" class="update-bar" role="status" hidden>
+  <span>Jest nowa wersja – odśwież</span>
+  <button type="button" id="update-btn" class="btn small primary">Odśwież</button>
+</div>
+<main id="screen" tabindex="-1" aria-live="polite"></main>
+<nav id="tabs" class="tabs" aria-label="Główna nawigacja"></nav>
+<div id="sheets"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<noscript><p style="padding:16px">Ta aplikacja wymaga włączonego JavaScriptu.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
