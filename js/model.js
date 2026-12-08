@@ -398,3 +398,45 @@ export function history(state, today, limit = 12) {
     };
   });
 }
+
+// ---------- pomocnicze dla widoków ----------
+
+export const NEUTRAL_COLOR = '#6b7a8c';
+
+/** Nazwa, kolor i ikona bloku (cel albo blok własny). */
+export function blockInfo(state, b) {
+  const g = b.goalId ? state.goals.find((x) => x.id === b.goalId) : null;
+  return g
+    ? { name: g.name, color: g.color, icon: g.icon, goal: g }
+    : { name: b.title || 'Własny blok', color: NEUTRAL_COLOR, icon: '📌', goal: null };
+}
+
+export const blockEndMin = (b) => toMin(b.start) + b.dur;
+
+export function timeRange(b) {
+  return `${b.start}–${fromMin(blockEndMin(b))}`;
+}
+
+/** Zbiera aktywne bloki dnia posortowane po godzinie. */
+export function blocksOn(state, date) {
+  return state.blocks.filter((b) => b.date === date).sort((a, b) => toMin(a.start) - toMin(b.start));
+}
+
+/** Przypisuje kolejne wolne lekcje blokom (w kolejności dat) – dla celów powiązanych ze ścieżką. */
+export function reassignLessons(state, blocks) {
+  for (const path of Object.keys(PATHS)) {
+    const mine = blocks.filter((b) => {
+      const g = state.goals.find((x) => x.id === b.goalId);
+      return g && g.path === path;
+    }).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
+    if (!mine.length) continue;
+    for (const b of mine) b.lessonRef = null;
+    const queue = pendingLessons(state, path);
+    mine.forEach((b, i) => { if (queue[i]) b.lessonRef = { path, id: queue[i].id }; });
+  }
+}
+
+/** Etykieta lekcji do list wyboru. */
+export function lessonOptionLabel(l) {
+  return l.n ? `${l.n}. ${l.title}` : l.title;
+}
