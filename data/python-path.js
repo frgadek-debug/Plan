@@ -1,0 +1,402 @@
+// Ścieżka Pythona: 52 sesje po 75 min (26 tygodni × 2 sesje).
+// Pola lekcji: n (numer), stage (etap), title, goal (cel sesji), materials [{title,url}],
+// task (konkretne zadanie), checklist („umiem to”).
+// Fragmenty w `backtickach` aplikacja pokazuje jako kod.
+// Wszystkie linki sprawdza `npm run links` (tools/check-links.mjs).
+
+const DOCS = 'https://docs.python.org/3/';
+const DOCS_PL = 'https://docs.python.org/pl/3/tutorial/';
+const atbs = (n) => `https://automatetheboringstuff.com/3e/chapter${n}.html`;
+const ex = (slug) => `https://exercism.org/tracks/python/concepts/${slug}`;
+const GIT_PL = 'https://git-scm.com/book/pl/v2/';
+const FLASK = 'https://flask.palletsprojects.com/en/stable/';
+const PANDAS = 'https://pandas.pydata.org/docs/';
+
+const m = (title, url) => ({ title, url });
+
+const L = (n, stage, title, goal, materials, task, checklist) => ({ n, stage, title, goal, materials, task, checklist });
+
+export const PYTHON_STAGES = [
+  { id: 1, title: 'Podstawy', from: 1, to: 8 },
+  { id: 2, title: 'Funkcje i dane', from: 9, to: 18 },
+  { id: 3, title: 'Jak programista', from: 19, to: 28 },
+  { id: 4, title: 'Dane i automatyzacja', from: 29, to: 40 },
+  { id: 5, title: 'Aplikacje', from: 41, to: 46 },
+  { id: 6, title: 'Projekt końcowy', from: 47, to: 52 },
+];
+
+export const PYTHON_LESSONS = [
+  // ---------- Etap 1 – Podstawy ----------
+  L(1, 1, 'Instalacja Pythona i VS Code, pierwszy program',
+    'Mieć działające środowisko i uruchomić pierwszy własny program.',
+    [m('Python – pobieranie i instalacja (python.org)', 'https://www.python.org/downloads/'),
+      m('VS Code – Getting Started with Python', 'https://code.visualstudio.com/docs/python/python-tutorial')],
+    'Zainstaluj Pythona i VS Code z rozszerzeniem Python. Utwórz folder `python-nauka`, a w nim plik `witaj.py`, który wypisuje Twoje imię i nazwę dnia tygodnia (wpisaną na sztywno). Uruchom go z terminala (`python witaj.py`) i przyciskiem ▶ w VS Code.',
+    ['Sprawdzam wersję Pythona poleceniem `python --version`', 'Tworzę i zapisuję plik .py w VS Code', 'Uruchamiam program z terminala i z edytora']),
+
+  L(2, 1, 'Zmienne, typy danych, input',
+    'Przechowywać dane w zmiennych i wczytywać je od użytkownika.',
+    [m('Oficjalny tutorial (PL) – Python jako kalkulator', DOCS_PL + 'introduction.html'),
+      m('Automate the Boring Stuff – rozdz. 1: Python Basics', atbs(1))],
+    'Napisz `wiek.py`: program pyta o imię i rok urodzenia (`input`), zamienia tekst na liczbę (`int`) i wypisuje, ile lat kończysz w tym roku. Na końcu wypisz `type()` każdej zmiennej.',
+    ['Rozróżniam `str`, `int`, `float`, `bool`', 'Zamieniam tekst na liczbę przez `int()` i `float()`', 'Wiem, że `input()` zawsze zwraca tekst']),
+
+  L(3, 1, 'Operatory, f-stringi, metody stringów',
+    'Liczyć na zmiennych i ładnie formatować tekst.',
+    [m('Dokumentacja – metody stringów', DOCS + 'library/stdtypes.html#string-methods'),
+      m('Exercism – formatowanie stringów', ex('string-formatting'))],
+    'Program `napiwek.py`: pobiera kwotę rachunku i procent napiwku, liczy napiwek i sumę, a wynik wypisuje f-stringiem z dwoma miejscami po przecinku. Drugi program: weź zdanie od użytkownika i wypisz je wielkimi literami, bez spacji na brzegach i z liczbą słów (`split`).',
+    ['Używam `+ - * / // % **`', 'Formatuję liczby w f-stringu, np. `{x:.2f}`', 'Znam `strip`, `upper`, `lower`, `replace`, `split`']),
+
+  L(4, 1, 'Instrukcje if / elif / else',
+    'Sterować programem za pomocą warunków.',
+    [m('Automate the Boring Stuff – rozdz. 2: if-else and Flow Control', atbs(2)),
+      m('Oficjalny tutorial (PL) – instrukcje sterujące', DOCS_PL + 'controlflow.html')],
+    'Program `ocena.py`: pobiera liczbę punktów 0–100 i wypisuje ocenę (progi wybierz sam) oraz komunikat dla wartości spoza zakresu. Drugi program: sprawdza, czy podany rok jest przestępny (operatory `and`, `or`).',
+    ['Piszę warunki z `if`, `elif`, `else`', 'Łączę warunki przez `and`, `or`, `not`', 'Wiem, że wcięcia w Pythonie mają znaczenie']),
+
+  L(5, 1, 'Pętla while',
+    'Powtarzać operacje, dopóki warunek jest spełniony.',
+    [m('Automate the Boring Stuff – rozdz. 3: Loops', atbs(3)),
+      m('Python Tutor – wizualizacja kodu krok po kroku', 'https://pythontutor.com/')],
+    'Program `haslo.py`: pętla `while` pyta o hasło, dopóki użytkownik nie poda poprawnego (maksymalnie 3 próby, licznik prób). Osobne ćwiczenie: wypisz liczby 1–20, pomijając podzielne przez 3 (`continue`), i przerwij na 17 (`break`).',
+    ['Unikam pętli nieskończonej (zmieniam warunek w środku)', 'Używam `break` i `continue`', 'Prześledziłem pętlę w Python Tutor']),
+
+  L(6, 1, 'Pętla for i range',
+    'Przechodzić po zakresach i kolekcjach pętlą for.',
+    [m('Automate the Boring Stuff – rozdz. 3: Loops (for i range)', atbs(3)),
+      m('Exercism – pętle', ex('loops'))],
+    'Wypisz tabliczkę mnożenia do 10 (zagnieżdżone `for`), sumę liczb 1–100 i pierwsze 10 wyrazów ciągu Fibonacciego. Użyj `range` z krokiem oraz `enumerate`.',
+    ['Rozumiem `range(start, stop, krok)`', 'Zagnieżdżam pętle', 'Wiem, kiedy `for`, a kiedy `while`']),
+
+  L(7, 1, 'Listy',
+    'Przechowywać i przetwarzać wiele wartości w liście.',
+    [m('Automate the Boring Stuff – rozdz. 6: Lists', atbs(6)),
+      m('Exercism – listy', ex('lists'))],
+    'Program `zakupy.py`: lista zakupów obsługiwana w pętli – dodawanie (`append`), usuwanie (`remove`), sortowanie i wypisywanie z numerami. Na końcu wypisz liczbę elementów, pierwszy i ostatni (indeksy ujemne) oraz wycinek `[1:3]`.',
+    ['Indeksuję i wycinam listy', 'Znam `append`, `insert`, `remove`, `pop`, `sort`', 'Sprawdzam przynależność przez `in`']),
+
+  L(8, 1, 'Mini-projekt: gra „zgadnij liczbę”',
+    'Złożyć zmienne, warunki, pętle i listy w pierwszym kompletnym programie.',
+    [m('Dokumentacja – moduł random', DOCS + 'library/random.html'),
+      m('Automate the Boring Stuff – rozdz. 3 (pętle), na przypomnienie', atbs(3))],
+    'Komputer losuje liczbę 1–100 (`random.randint`), gracz zgaduje, a program podpowiada „za mało” lub „za dużo”, liczy próby i kończy po trafieniu albo po 7 próbach. Na końcu zapytaj o kolejną grę i zapisz najlepszy wynik w liście.',
+    ['Najpierw rozpisuję kroki, potem kod', 'Testuję program na przypadkach brzegowych (1 i 100)', 'Czytam komunikaty błędów i poprawiam kod sam']),
+
+  // ---------- Etap 2 – Funkcje i dane ----------
+  L(9, 2, 'Funkcje',
+    'Dzielić kod na funkcje, które biorą argumenty i zwracają wartości.',
+    [m('Automate the Boring Stuff – rozdz. 4: Functions', atbs(4)),
+      m('Exercism – funkcje', ex('functions'))],
+    'Wydziel z gry z lekcji 8 funkcje `losuj()`, `wczytaj_liczbe()` i `sprawdz()`. Napisz też `srednia(lista)` oraz `czy_pierwsza(n)` z użyciem `return`.',
+    ['Odróżniam `print` od `return`', 'Definiuję funkcję z parametrami', 'Dzielę program na małe funkcje']),
+
+  L(10, 2, 'Argumenty domyślne, zasięg, docstringi',
+    'Pisać elastyczne, opisane funkcje i rozumieć zasięg zmiennych.',
+    [m('Oficjalny tutorial (PL) – więcej o definiowaniu funkcji', DOCS_PL + 'controlflow.html'),
+      m('Exercism – argumenty funkcji', ex('function-arguments'))],
+    'Napisz `powitaj(imie, powitanie="Cześć", glosno=False)` z docstringiem. Wywołaj ją z argumentami pozycyjnymi i nazwanymi, dodaj wersję z `*args`. Zrób przykład, w którym zmienna lokalna przesłania globalną, i wyjaśnij komentarzem dlaczego.',
+    ['Używam argumentów domyślnych i nazwanych', 'Wiem, czym różni się zmienna lokalna od globalnej', 'Dopisuję docstring do każdej funkcji']),
+
+  L(11, 2, 'Krotki i zbiory',
+    'Wybierać odpowiednią strukturę: krotka, zbiór czy lista.',
+    [m('Exercism – krotki', ex('tuples')),
+      m('Exercism – zbiory', ex('sets'))],
+    'Z listy 20 słów zrób zbiór unikalnych słów, znajdź wspólne słowa dwóch zdań (operator `&`) i rozpakuj krotkę `(imie, nazwisko, rok)`. Napisz funkcję zwracającą minimum i maksimum jako krotkę.',
+    ['Wiem, że krotka jest niezmienna', 'Używam zbioru do usuwania duplikatów', 'Rozpakowuję krotki do zmiennych']),
+
+  L(12, 2, 'Słowniki',
+    'Przechowywać dane w parach klucz → wartość.',
+    [m('Automate the Boring Stuff – rozdz. 7: Dictionaries and Structuring Data', atbs(7)),
+      m('Exercism – słowniki', ex('dicts'))],
+    'Program `kontakty.py`: słownik imię → telefon z dodawaniem, wyszukiwaniem przez `.get()`, usuwaniem i alfabetycznym wypisywaniem przez `.items()`. Drugi program: policz częstość liter w zdaniu za pomocą słownika.',
+    ['Czytam i zapisuję wartości po kluczu', 'Używam `.get()`, `.items()`, `.keys()`, `.values()`', 'Przechodzę po słowniku pętlą']),
+
+  L(13, 2, 'Zagnieżdżone struktury danych',
+    'Modelować dane złożone: listy słowników, słowniki list.',
+    [m('Automate the Boring Stuff – rozdz. 7 (zagnieżdżone struktury)', atbs(7)),
+      m('Oficjalny tutorial (PL) – struktury danych', DOCS_PL + 'datastructures.html')],
+    'Zbuduj listę słowników `uczniowie` (imię, klasa, oceny jako lista). Policz średnią każdego ucznia, wypisz najlepszego i pogrupuj uczniów w słowniku według klasy. Wydrukuj wynik przez `pprint`.',
+    ['Sięgam do danych typu `dane["a"][0]["b"]`', 'Buduję strukturę krok po kroku', 'Dobieram strukturę do problemu']),
+
+  L(14, 2, 'Obsługa błędów: try / except',
+    'Zapobiegać wysypaniu programu przy błędnych danych.',
+    [m('Oficjalny tutorial (PL) – błędy i wyjątki', DOCS_PL + 'errors.html'),
+      m('Exercism – obsługa błędów', ex('raising-and-handling-errors'))],
+    'Rozszerz `wiek.py` z lekcji 2: obsłuż `ValueError` (tekst zamiast liczby) i `ZeroDivisionError` w dzieleniu. Użyj `else` i `finally`. Dodaj funkcję, która sama zgłasza `raise ValueError(...)`, gdy wiek jest spoza 0–120.',
+    ['Łapię konkretne wyjątki, nie samo `except:`', 'Rozumiem `else` i `finally`', 'Sam zgłaszam wyjątek przez `raise`']),
+
+  L(15, 2, 'Moduły i biblioteka standardowa',
+    'Używać gotowych modułów i pisać własne.',
+    [m('Oficjalny tutorial (PL) – moduły', DOCS_PL + 'modules.html'),
+      m('Dokumentacja – moduł datetime', DOCS + 'library/datetime.html'),
+      m('Dokumentacja – moduł math', DOCS + 'library/math.html')],
+    'Napisz własny moduł `narzedzia.py` z 2–3 funkcjami i zaimportuj go w drugim pliku. Użyj `datetime`, żeby policzyć, ile dni zostało do Twoich następnych urodzin, oraz `math` (`sqrt`, `ceil`) i `random` (`choice`, `sample`). Dodaj blok `if __name__ == "__main__":`.',
+    ['Importuję przez `import` i `from … import`', 'Wiem, do czego służy `__name__ == "__main__"`', 'Szukam funkcji w dokumentacji modułu']),
+
+  L(16, 2, 'Pliki tekstowe',
+    'Czytać z plików i zapisywać do nich.',
+    [m('Automate the Boring Stuff – rozdz. 10: Reading and Writing Files', atbs(10)),
+      m('Oficjalny tutorial (PL) – czytanie i zapis plików', DOCS_PL + 'inputoutput.html')],
+    'Zrób dziennik: program dopisuje wpis z datą do `dziennik.txt` (`with open(..., "a", encoding="utf-8")`), a drugi tryb wypisuje całość i liczy wpisy. Dodatkowo policz słowa w dowolnym pliku tekstowym.',
+    ['Otwieram pliki przez `with open`', 'Rozróżniam tryby `r`, `w`, `a`', 'Pamiętam o `encoding="utf-8"` dla polskich znaków']),
+
+  L(17, 2, 'JSON i CSV',
+    'Zapisywać i wczytywać dane w popularnych formatach.',
+    [m('Automate the Boring Stuff – rozdz. 18: CSV, JSON, and XML Files', atbs(18)),
+      m('Dokumentacja – moduł json', DOCS + 'library/json.html'),
+      m('Dokumentacja – moduł csv', DOCS + 'library/csv.html')],
+    'Zapisz słownik z kontaktami do `kontakty.json` (`json.dump`, `indent=2`, `ensure_ascii=False`) i wczytaj go z powrotem. Przygotuj ręcznie plik CSV z 10 wierszami (data, kategoria, kwota), wczytaj go przez `csv.DictReader` i zsumuj kwoty po kategoriach.',
+    ['Zapisuję i wczytuję JSON', 'Czytam CSV jako słowniki (`DictReader`)', 'Wiem, kiedy wybrać JSON, a kiedy CSV']),
+
+  L(18, 2, 'Projekt: lista zadań w terminalu (zapis do JSON)',
+    'Zbudować pełną aplikację konsolową z trwałym zapisem danych.',
+    [m('Dokumentacja – moduł json', DOCS + 'library/json.html'),
+      m('Automate the Boring Stuff – rozdz. 10: pliki', atbs(10))],
+    'Menu: dodaj zadanie, oznacz jako zrobione, usuń, pokaż wszystkie, wyjdź. Zadania trzymaj w liście słowników zapisywanej do `zadania.json` po każdej zmianie i wczytywanej przy starcie. Obsłuż brak pliku (`FileNotFoundError`). Podziel kod na funkcje.',
+    ['Program działa po ponownym uruchomieniu (dane zostają)', 'Obsługuję błędne wpisy użytkownika', 'Kod jest podzielony na funkcje, a nie jeden długi skrypt']),
+
+  // ---------- Etap 3 – Jak programista ----------
+  L(19, 3, 'Comprehensions',
+    'Zapisywać pętle budujące kolekcje zwięźle i czytelnie.',
+    [m('Exercism – list comprehensions', ex('list-comprehensions')),
+      m('Oficjalny tutorial (PL) – listy składane', DOCS_PL + 'datastructures.html')],
+    'Przepisz 5 pętli ze swoich starych programów na comprehensions: lista kwadratów, filtr liczb parzystych, słownik słowo → długość, zbiór unikalnych liter. Przy każdym oceń, czy wersja jest czytelniejsza.',
+    ['Piszę list, dict i set comprehension', 'Dodaję warunek `if` w comprehension', 'Wiem, kiedy zwykła pętla jest czytelniejsza']),
+
+  L(20, 3, 'Klasy i obiekty',
+    'Tworzyć własne typy danych z zachowaniem.',
+    [m('Oficjalny tutorial (PL) – klasy', DOCS_PL + 'classes.html'),
+      m('Exercism – klasy', ex('classes'))],
+    'Napisz klasę `Konto` z atrybutami `wlasciciel` i `saldo` oraz metodami `wplac` i `wyplac` (z blokadą debetu). Utwórz dwa obiekty i pokaż, że mają niezależny stan.',
+    ['Odróżniam klasę od obiektu', 'Piszę metody z parametrem `self`', 'Rozumiem, że każdy obiekt ma własne atrybuty']),
+
+  L(21, 3, 'Metody, __init__, __str__',
+    'Nadawać obiektom początkowy stan i czytelny wygląd.',
+    [m('Oficjalny tutorial (PL) – klasy', DOCS_PL + 'classes.html'),
+      m('Exercism – klasy (konstruktor i metody)', ex('classes'))],
+    'Do klasy `Konto` dodaj `__init__` z walidacją (saldo nie może być ujemne), `__str__` i `__repr__` oraz atrybut klasy `liczba_kont` zwiększany przy tworzeniu obiektu. Wypisz obiekt przez `print`.',
+    ['Piszę `__init__` ustawiający atrybuty', 'Dodaję `__str__` i `__repr__`', 'Odróżniam atrybut klasy od atrybutu obiektu']),
+
+  L(22, 3, 'Dziedziczenie i kompozycja',
+    'Rozbudowywać klasy i łączyć je ze sobą.',
+    [m('Exercism – dziedziczenie klas', ex('class-inheritance')),
+      m('Exercism – kompozycja klas', ex('class-composition'))],
+    'Utwórz `KontoOszczednosciowe(Konto)` z odsetkami i `super()`. Potem kompozycja: klasa `Bank` przechowuje listę kont i ma metodę `przelew(z, na, kwota)`. Napisz dwa zdania: kiedy dziedziczenie, a kiedy kompozycja.',
+    ['Dziedziczę po klasie i wywołuję `super()`', 'Nadpisuję metodę w klasie potomnej', 'Wiem, czym jest relacja „jest” i „ma”']),
+
+  L(23, 3, 'Dataclasses i type hints',
+    'Pisać zwięzłe klasy danych z opisanymi typami.',
+    [m('Dokumentacja – dataclasses', DOCS + 'library/dataclasses.html'),
+      m('Dokumentacja – typing', DOCS + 'library/typing.html')],
+    'Przepisz zadanie z projektu 18 jako `@dataclass` z typowanymi polami i wartością domyślną. Dodaj type hints do 5 funkcji z poprzednich projektów i sprawdź podpowiedzi w VS Code.',
+    ['Definiuję `@dataclass` z polami i domyślnymi wartościami', 'Opisuję argumenty i wynik funkcji typami', 'Wiem, że type hints nie zmieniają działania programu']),
+
+  L(24, 3, 'Git i GitHub',
+    'Wersjonować kod i publikować go na GitHubie.',
+    [m('Pro Git (PL) – rejestrowanie zmian w repozytorium', GIT_PL + 'Podstawy-Gita-Rejestrowanie-zmian-w-repozytorium'),
+      m('GitHub Docs – Hello World', 'https://docs.github.com/en/get-started/start-your-journey/hello-world')],
+    'Skonfiguruj `git config user.name` i `user.email`. Utwórz repozytorium `python-nauka` (`git init`), dodaj `.gitignore`, zrób 3 commity z sensownymi opisami i wypchnij na GitHub (`git push`). Cofnij jedną zmianę poleceniem `git restore`.',
+    ['Używam `git add`, `commit`, `status`, `log`', 'Wypycham zmiany na GitHub', 'Piszę zrozumiałe opisy commitów']),
+
+  L(25, 3, 'Środowiska wirtualne i pip',
+    'Izolować zależności każdego projektu.',
+    [m('Oficjalny tutorial (PL) – środowiska wirtualne i pakiety', DOCS_PL + 'venv.html'),
+      m('VS Code – środowiska Pythona', 'https://code.visualstudio.com/docs/python/environments')],
+    'Utwórz venv w folderze projektu, aktywuj go, zainstaluj `requests`, zapisz `pip freeze > requirements.txt`, usuń venv i odtwórz go z tego pliku. Wybierz interpreter z venv w VS Code.',
+    ['Tworzę i aktywuję `venv`', 'Instaluję pakiety przez `pip install`', 'Odtwarzam środowisko z `requirements.txt`']),
+
+  L(26, 3, 'Debugowanie w VS Code',
+    'Znajdować błędy krokowo, zamiast zgadywać.',
+    [m('VS Code – debugowanie Pythona', 'https://code.visualstudio.com/docs/python/debugging'),
+      m('Automate the Boring Stuff – rozdz. 5: Debugging', atbs(5))],
+    'Weź celowo zepsuty program (np. pętla z błędem o jeden), ustaw breakpointy, krokuj (F10/F11), obserwuj zmienne w panelu i użyj warunkowego breakpointu. Zapisz w komentarzu, jaka była przyczyna błędu.',
+    ['Ustawiam breakpoint i uruchamiam debugger', 'Krokuję kod i patrzę na wartości zmiennych', 'Czytam traceback od końca']),
+
+  L(27, 3, 'Testy z pytest',
+    'Sprawdzać kod automatycznymi testami.',
+    [m('pytest – Get Started', 'https://docs.pytest.org/en/stable/getting-started.html'),
+      m('VS Code – testy Pythona', 'https://code.visualstudio.com/docs/python/testing')],
+    'Zainstaluj `pytest`. Napisz `test_narzedzia.py` z 6 testami dla funkcji z lekcji 9–10 (w tym przypadek brzegowy i `pytest.raises`). Uruchom `pytest` i doprowadź testy do zielonego.',
+    ['Piszę test w formie `assert`', 'Uruchamiam `pytest` z terminala i z VS Code', 'Testuję przypadki brzegowe i błędy']),
+
+  L(28, 3, 'Projekt: menedżer wydatków na klasach + testy',
+    'Zbudować mały projekt obiektowy z testami i historią w Gicie.',
+    [m('pytest – asercje', 'https://docs.pytest.org/en/stable/how-to/assert.html'),
+      m('Dokumentacja – moduł json', DOCS + 'library/json.html')],
+    'Klasy `Wydatek` i `Menedzer`: dodawanie, usuwanie, suma po kategoriach, wydatki z wybranego miesiąca, zapis i odczyt JSON, menu w terminalu. Napisz co najmniej 8 testów pytest. Wypchnij repozytorium na GitHub z kilkoma commitami.',
+    ['Projekt ma klasy, testy i README', 'Testy przechodzą', 'Historia commitów opowiada, co robiłem']),
+
+  // ---------- Etap 4 – Dane i automatyzacja ----------
+  L(29, 4, 'Biblioteka requests i HTTP',
+    'Pobierać dane z internetu programem.',
+    [m('Requests – Quickstart', 'https://requests.readthedocs.io/en/latest/user/quickstart/'),
+      m('Dokumentacja – JSON w Pythonie', DOCS + 'library/json.html')],
+    'Zainstaluj `requests`. Pobierz kurs euro z API NBP (`https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json`), wypisz kod statusu, nagłówek `Content-Type` i dane JSON. Obsłuż błąd sieci (`try/except`) i użyj `raise_for_status()`.',
+    ['Wysyłam żądanie GET i czytam `.json()`', 'Sprawdzam kody statusu (200, 404)', 'Obsługuję błędy połączenia']),
+
+  L(30, 4, 'Publiczne API: kursy walut NBP',
+    'Pobierać i przetwarzać szereg danych z publicznego API.',
+    [m('API NBP – dokumentacja', 'https://api.nbp.pl/en.html'),
+      m('Requests – Quickstart (parametry i nagłówki)', 'https://requests.readthedocs.io/en/latest/user/quickstart/')],
+    'Skrypt pobiera kursy EUR i USD z ostatnich 30 dni (`/api/exchangerates/rates/a/{kod}/{od}/{do}/`), wypisuje minimum, maksimum i średnią oraz dzień największej zmiany. Zapisz wynik do pliku CSV.',
+    ['Buduję adres API z parametrów', 'Przetwarzam listę rekordów z JSON', 'Zapisuję wynik do CSV']),
+
+  L(31, 4, 'pandas: DataFrame i CSV',
+    'Wczytywać tabele do pandas i oglądać dane.',
+    [m('pandas – 10 minutes to pandas', PANDAS + 'user_guide/10min.html'),
+      m('Kaggle Learn – Pandas', 'https://www.kaggle.com/learn/pandas')],
+    'Zainstaluj `pandas`. Wczytaj CSV z lekcji 30 do DataFrame (`read_csv`), obejrzyj `head`, `info`, `describe`, wybierz kolumny, dodaj kolumnę obliczoną i zapisz wynik przez `to_csv`.',
+    ['Wczytuję i zapisuję CSV w pandas', 'Wybieram kolumny i wiersze', 'Dodaję kolumnę wyliczaną z innych']),
+
+  L(32, 4, 'pandas: filtrowanie i grupowanie',
+    'Odpowiadać na pytania o dane: filtr, grupa, suma.',
+    [m('pandas – wybieranie podzbioru danych', PANDAS + 'getting_started/intro_tutorials/03_subset_data.html'),
+      m('pandas – groupby', PANDAS + 'user_guide/groupby.html')],
+    'Rozbuduj dane z lekcji 17 do około 40 wierszy wydatków. Przefiltruj wydatki powyżej 100 zł, pogrupuj po kategorii (`groupby().sum()`), posortuj wynik i znajdź kategorię z największą sumą.',
+    ['Filtruję wiersze warunkiem logicznym', 'Grupuję i agreguję (`sum`, `mean`, `count`)', 'Sortuję wyniki']),
+
+  L(33, 4, 'Wykresy w matplotlib',
+    'Rysować czytelne wykresy z danych.',
+    [m('Matplotlib – Quick start guide', 'https://matplotlib.org/stable/users/explain/quick_start.html'),
+      m('Automate the Boring Stuff – rozdz. 21: Making Graphs', atbs(21))],
+    'Narysuj: wykres liniowy kursu EUR z 30 dni, słupkowy sum wydatków po kategoriach i kołowy udział kategorii. Podpisz osie, dodaj tytuł i siatkę, zapisz każdy wykres do PNG (`savefig`).',
+    ['Rysuję wykres liniowy, słupkowy i kołowy', 'Opisuję osie i tytuł', 'Zapisuję wykres do pliku']),
+
+  L(34, 4, 'Szeregi czasowe: zmiany procentowe i średnia krocząca',
+    'Analizować dane w czasie: zmiany procentowe i wygładzanie.',
+    [m('pandas – szeregi czasowe', PANDAS + 'user_guide/timeseries.html'),
+      m('pandas – średnia krocząca (window)', PANDAS + 'user_guide/window.html'),
+      m('pandas – pct_change', PANDAS + 'reference/api/pandas.DataFrame.pct_change.html')],
+    'Wczytaj kurs z datą jako indeks (`parse_dates`, `set_index`), policz `pct_change()` i średnią kroczącą 5-dniową (`rolling(5).mean()`), narysuj kurs razem ze średnią i wypisz 3 największe dzienne zmiany. Zapisz jedno zdanie wniosku, pamiętając, że to ćwiczenie z danych, a nie porada inwestycyjna.',
+    ['Ustawiam datę jako indeks', 'Liczę `pct_change` i `rolling`', 'Rysuję szereg czasowy z średnią']),
+
+  L(35, 4, 'pathlib i automatyzacja plików',
+    'Przetwarzać pliki i foldery programem.',
+    [m('Dokumentacja – moduł pathlib', DOCS + 'library/pathlib.html'),
+      m('Automate the Boring Stuff – rozdz. 11: Organizing Files', atbs(11)),
+      m('Dokumentacja – moduł shutil', DOCS + 'library/shutil.html')],
+    'Napisz skrypt porządkujący folder (testuj na kopii!): przenosi pliki do podfolderów według rozszerzenia (`pathlib`, `shutil.move`) i zapisuje log przeniesień. Najpierw zrób tryb „na sucho”, który tylko wypisuje, co zrobi.',
+    ['Buduję ścieżki przez `Path` i `/`', 'Przeglądam foldery przez `glob` i `iterdir`', 'Testuję destrukcyjne operacje na kopii']),
+
+  L(36, 4, 'Web scraping z BeautifulSoup',
+    'Wyciągać dane ze stron HTML odpowiedzialnie.',
+    [m('Automate the Boring Stuff – rozdz. 13: Web Scraping', atbs(13)),
+      m('Beautiful Soup – dokumentacja', 'https://www.crummy.com/software/BeautifulSoup/bs4/doc/')],
+    'Zainstaluj `beautifulsoup4` i `requests`. Najpierw przeczytaj `robots.txt` i regulamin strony. Pobierz `https://docs.python.org/3/tutorial/`, wyciągnij listę tytułów rozdziałów z linkami (`select` lub `find_all`) i zapisz do CSV.',
+    ['Pobieram stronę i parsuję HTML', 'Wybieram elementy selektorem CSS', 'Sprawdzam zasady strony przed scrapowaniem']),
+
+  L(37, 4, 'Skrypty CLI z argparse',
+    'Dawać skryptom argumenty z wiersza poleceń.',
+    [m('Python HOWTO – Argparse Tutorial', DOCS + 'howto/argparse.html'),
+      m('Automate the Boring Stuff – rozdz. 12: Command Line Programs', atbs(12))],
+    'Zrób ze skryptu z lekcji 30 program CLI: `python kursy.py --waluta EUR --dni 30 --wykres`. Użyj `argparse` z wartościami domyślnymi, `--help` i czytelnymi komunikatami błędów.',
+    ['Definiuję argumenty pozycyjne i opcjonalne', 'Czytam `--help` własnego programu', 'Ustawiam wartości domyślne i typy argumentów']),
+
+  L(38, 4, 'Projekt: raport z danych, część 1 – dane',
+    'Zaplanować projekt raportu i zbudować część pobierającą oraz czyszczącą dane.',
+    [m('pandas – 10 minutes to pandas', PANDAS + 'user_guide/10min.html'),
+      m('API NBP – dokumentacja', 'https://api.nbp.pl/en.html')],
+    'Zaprojektuj skrypt `raport.py` pobierający dane z API (np. kursy NBP albo inne publiczne dane), czyszczący je w pandas i zapisujący do CSV. Rozpisz kroki w komentarzach i podziel na funkcje `pobierz()`, `przygotuj()`, `zapisz()`. Cel sesji: pobieranie i czyszczenie działają.',
+    ['Mam plan projektu w komentarzach', 'Funkcje pobierania i czyszczenia działają osobno', 'Błędy sieci są obsłużone']),
+
+  L(39, 4, 'Projekt: raport z danych, część 2 – wykresy i raport',
+    'Dokończyć projekt: wykresy, plik raportu, README.',
+    [m('Matplotlib – Quick start guide', 'https://matplotlib.org/stable/users/explain/quick_start.html'),
+      m('Python HOWTO – Argparse Tutorial', DOCS + 'howto/argparse.html')],
+    'Dodaj `wykresy()` (2–3 wykresy PNG) i `raport()` generujące plik `raport.md` lub `raport.html` z tabelą podsumowania i obrazkami. Dodaj argumenty `argparse`, README z instrukcją uruchomienia i wypchnij projekt na GitHub.',
+    ['Raport generuje się jednym poleceniem', 'README tłumaczy, jak uruchomić projekt', 'Projekt jest na GitHubie']),
+
+  L(40, 4, 'Powtórka i refaktoryzacja',
+    'Poprawić jakość własnego starego kodu.',
+    [m('Python HOWTO – Logging', DOCS + 'howto/logging.html'),
+      m('pytest – Get Started', 'https://docs.pytest.org/en/stable/getting-started.html')],
+    'Wybierz swój najstarszy projekt (np. listę zadań). Podziel długie funkcje, popraw nazwy, usuń powtórzenia, dodaj type hints, docstringi i 3 testy, a w skrypcie raportu zamień `print` na logowanie (`logging`). Porównaj kod przed i po w `git diff`.',
+    ['Poprawiam nazwy i dzielę długie funkcje', 'Dodaję testy do istniejącego kodu', 'Widzę w `git diff`, co się zmieniło']),
+
+  // ---------- Etap 5 – Aplikacje ----------
+  L(41, 5, 'SQLite',
+    'Trzymać dane w prawdziwej bazie danych.',
+    [m('Dokumentacja – moduł sqlite3', DOCS + 'library/sqlite3.html'),
+      m('Automate the Boring Stuff – rozdz. 16: SQLite Databases', atbs(16))],
+    'W module `sqlite3` utwórz bazę `wydatki.db` z tabelą (id, data, kategoria, kwota). Napisz funkcje: dodaj, lista i suma po kategoriach (`GROUP BY`) z parametrami `?` (nigdy nie wstawiaj danych do SQL f-stringiem). Zamykaj połączenie.',
+    ['Tworzę tabelę i wstawiam wiersze', 'Używam parametrów `?` zamiast sklejania tekstu', 'Piszę `SELECT` z `WHERE` i `GROUP BY`']),
+
+  L(42, 5, 'Flask: routing',
+    'Uruchomić własny serwer WWW z kilkoma adresami.',
+    [m('Flask – Quickstart', FLASK + 'quickstart/'),
+      m('Flask – Tutorial', FLASK + 'tutorial/')],
+    'Zainstaluj `flask`. Napisz aplikację z trasami `/`, `/o-mnie` i `/powitanie/<imie>`, uruchom przez `flask run` w trybie debug i sprawdź w przeglądarce. Dodaj trasę zwracającą JSON (`jsonify`).',
+    ['Definiuję trasy przez `@app.route`', 'Przekazuję parametr w adresie', 'Uruchamiam serwer i widzę stronę w przeglądarce']),
+
+  L(43, 5, 'Flask: szablony i formularze',
+    'Generować strony z szablonów i przyjmować dane z formularza.',
+    [m('Flask – szablony (Jinja2)', FLASK + 'templating/'),
+      m('Flask – tutorial: szablony', FLASK + 'tutorial/templates/')],
+    'Zrób szablon bazowy `base.html` i widoki, które po nim dziedziczą. Dodaj formularz HTML (POST) dodający wpis do listy w pamięci, wypisz listę pętlą `{% for %}` i użyj `redirect` po zapisie.',
+    ['Używam szablonów i dziedziczenia szablonów', 'Obsługuję formularz metodą POST', 'Przekierowuję po zapisie (wzorzec POST → redirect)']),
+
+  L(44, 5, 'Flask + SQLite: mini-aplikacja',
+    'Połączyć aplikację webową z bazą danych.',
+    [m('Flask – tutorial: baza danych', FLASK + 'tutorial/database/'),
+      m('Flask – wzorzec: SQLite 3', FLASK + 'patterns/sqlite3/')],
+    'Połącz lekcje 41 i 43: aplikacja do wydatków lub zadań z zapisem w SQLite – lista, dodawanie, usuwanie i suma. Połączenie z bazą przez funkcję pomocniczą, schemat w pliku `schema.sql`.',
+    ['Aplikacja zapisuje dane w bazie', 'Schemat bazy jest w osobnym pliku', 'Zapytania mają parametry, nie sklejanie tekstu']),
+
+  L(45, 5, 'Własne API (Flask lub FastAPI)',
+    'Udostępnić dane aplikacji jako API JSON.',
+    [m('Flask – Quickstart (odpowiedzi JSON)', FLASK + 'quickstart/'),
+      m('FastAPI – Tutorial', 'https://fastapi.tiangolo.com/tutorial/')],
+    'Wystaw REST API do swojej aplikacji: `GET /api/zadania`, `POST /api/zadania` i `DELETE /api/zadania/<id>` zwracające JSON z właściwymi kodami (200, 201, 404). Przetestuj je przez `requests` albo `curl`. Opcjonalnie: ta sama logika w FastAPI.',
+    ['Zwracam JSON i właściwe kody statusu', 'Testuję API skryptem', 'Wiem, czym różnią się GET, POST i DELETE']),
+
+  L(46, 5, 'Publikacja aplikacji w internecie (darmowy hosting)',
+    'Wystawić aplikację pod publicznym adresem.',
+    [m('PythonAnywhere – wdrażanie aplikacji Flask', 'https://help.pythonanywhere.com/pages/Flask/'),
+      m('Flask – tutorial: wdrożenie', FLASK + 'tutorial/deploy/')],
+    'Opublikuj aplikację z lekcji 44 na darmowym hostingu (np. konto bezpłatne na PythonAnywhere): wgraj kod z GitHuba, utwórz venv i `requirements.txt`, skonfiguruj WSGI. Sprawdź publiczny adres z telefonu. Hasła i klucze trzymaj poza repozytorium.',
+    ['Aplikacja działa pod publicznym adresem', 'Zależności instaluję z `requirements.txt`', 'W repozytorium nie ma haseł ani kluczy']),
+
+  // ---------- Etap 6 – Projekt końcowy ----------
+  L(47, 6, 'Projekt końcowy: wybór i plan',
+    'Wybrać projekt i rozpisać go na realne kroki.',
+    [m('GitHub Docs – o plikach README', 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes'),
+      m('Dokumentacja – biblioteka standardowa (spis)', DOCS + 'library/index.html')],
+    'Wybierz projekt na około 5 sesji (np. aplikacja do śledzenia nauki, analizator danych z API, generator raportów). W README zapisz: cel, 5 funkcji MVP, potrzebne biblioteki, strukturę plików i podział prac na sesje 48–51. Utwórz repozytorium i szkielet (`git init`, venv, `requirements.txt`, pusty test).',
+    ['Projekt ma jasno opisany, mały zakres (MVP)', 'Mam podział na kroki mieszczące się w sesjach', 'Szkielet repozytorium jest gotowy']),
+
+  L(48, 6, 'Projekt końcowy: budowa 1 – rdzeń',
+    'Zbudować model danych i podstawową logikę.',
+    [m('Dokumentacja – dataclasses', DOCS + 'library/dataclasses.html'),
+      m('pytest – Get Started', 'https://docs.pytest.org/en/stable/getting-started.html')],
+    'Zaimplementuj rdzeń: klasy lub funkcje modelu danych oraz zapis i odczyt (plik lub SQLite). Do każdej kluczowej funkcji dopisz jeden test. Zrób commit po każdym działającym kroku.',
+    ['Rdzeń działa bez interfejsu (da się go wywołać z testu)', 'Mam testy kluczowych funkcji', 'Commity są małe i opisane']),
+
+  L(49, 6, 'Projekt końcowy: budowa 2 – główna funkcjonalność',
+    'Dopisać główną funkcję projektu na rdzeniu z poprzedniej sesji.',
+    [m('Dokumentacja – biblioteka standardowa (spis)', DOCS + 'library/index.html'),
+      m('Python Tutor – wizualizacja kodu', 'https://pythontutor.com/')],
+    'Zaimplementuj najważniejszą funkcję z listy MVP (np. pobieranie danych, analiza, generowanie raportu). Gdy utkniesz, zawęź problem do 10 linii kodu, zdebuguj w VS Code i dopiero wtedy szukaj w dokumentacji.',
+    ['Główna funkcja działa na prawdziwych danych', 'Błędne dane nie wywracają programu', 'Mam kolejne kroki zapisane w README']),
+
+  L(50, 6, 'Projekt końcowy: budowa 3 – interfejs i obsługa błędów',
+    'Nadać projektowi użyteczny interfejs.',
+    [m('Python HOWTO – Argparse Tutorial', DOCS + 'howto/argparse.html'),
+      m('Flask – Quickstart', FLASK + 'quickstart/')],
+    'Dodaj interfejs wybrany w planie: CLI (`argparse`) albo prosta strona we Flasku. Pokryj obsługą błędów typowe sytuacje (brak pliku, brak internetu, zły format danych) i czytelne komunikaty dla użytkownika.',
+    ['Da się obsłużyć projekt bez czytania kodu', 'Typowe błędy dają zrozumiały komunikat', 'Interfejs jest opisany w README']),
+
+  L(51, 6, 'Projekt końcowy: budowa 4 – testy i porządki',
+    'Dopracować projekt: testy, nazwy, struktura.',
+    [m('pytest – asercje', 'https://docs.pytest.org/en/stable/how-to/assert.html'),
+      m('Python HOWTO – Logging', DOCS + 'howto/logging.html')],
+    'Uzupełnij testy do pokrycia najważniejszych ścieżek, uporządkuj nazwy i strukturę plików, dodaj type hints i docstringi, zamień `print` diagnostyczne na `logging`. Uruchom wszystko w świeżym venv, aby sprawdzić `requirements.txt`.',
+    ['Testy przechodzą w świeżym środowisku', 'Kod ma opisane funkcje i typy', 'Nie zostały żadne tymczasowe `print`']),
+
+  L(52, 6, 'README, publikacja na GitHubie i plan dalszej nauki',
+    'Zamknąć projekt i zaplanować, co dalej.',
+    [m('GitHub Docs – o plikach README', 'https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes'),
+      m('Kaggle Learn – darmowe kursy (dane, ML)', 'https://www.kaggle.com/learn')],
+    'Napisz pełne README (opis, instalacja, uruchomienie, przykład użycia, ograniczenia), sprawdź instalację od zera w nowym venv, opublikuj repozytorium i dodaj tag `v1.0`. Zapisz plan na kolejne 3 miesiące: 3 tematy do pogłębienia (np. SQL, FastAPI, testy, algorytmy) i jeden następny projekt.',
+    ['Obcy człowiek uruchomi projekt z README', 'Repozytorium jest publiczne i ma tag `v1.0`', 'Mam plan nauki na kolejne 3 miesiące']),
+];

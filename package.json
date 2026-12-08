@@ -1,0 +1,12 @@
+{
+  "name": "plan",
+  "private": true,
+  "type": "module",
+  "description": "Plan – planowanie popołudni i nauki (PWA bez kroku budowania)",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "icons": "python3 tools/make-icons.py",
+    "bump": "node tools/bump-version.mjs",
+    "links": "node tools/check-links.mjs"
+  }
+}
