@@ -1,7 +1,7 @@
 // Service worker aplikacji Plan: cache offline. Wersję i listę plików uzupełnia
 // `node tools/bump-version.mjs` – uruchom go po każdej zmianie plików aplikacji.
 /* BEGIN GENERATED */
-const VERSION = 'plan2-cd0cedbb';
+const VERSION = 'plan2-f2da2445';
 const PRECACHE = [
   './',
   'css/app.css',
